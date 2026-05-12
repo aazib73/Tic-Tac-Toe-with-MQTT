@@ -55,26 +55,33 @@ void makeMove(TicTacToeGame *game, int move) {
 }
 
 int checkWinner(TicTacToeGame *game) {
-    int winningLines[8][3] = {
-        {0, 1, 2},
-        {3, 4, 5},
-        {6, 7, 8},
-        {0, 3, 6},
-        {1, 4, 7},
-        {2, 5, 8},
-        {0, 4, 8},
-        {2, 4, 6}
-    };
+    // Check rows
+    for (int row = 0; row < 3; row++) {
+        int start = row * 3;
 
-    for (int i = 0; i < 8; i++) {
-        int a = winningLines[i][0];
-        int b = winningLines[i][1];
-        int c = winningLines[i][2];
-
-        if (game->cells[a] == game->cells[b] &&
-            game->cells[b] == game->cells[c]) {
+        if (game->cells[start] == game->cells[start + 1] &&
+            game->cells[start + 1] == game->cells[start + 2]) {
             return 1;
         }
+    }
+
+    // Check columns
+    for (int col = 0; col < 3; col++) {
+        if (game->cells[col] == game->cells[col + 3] &&
+            game->cells[col + 3] == game->cells[col + 6]) {
+            return 1;
+        }
+    }
+
+    // Check diagonals
+    if (game->cells[0] == game->cells[4] &&
+        game->cells[4] == game->cells[8]) {
+        return 1;
+    }
+
+    if (game->cells[2] == game->cells[4] &&
+        game->cells[4] == game->cells[6]) {
+        return 1;
     }
 
     return 0;
@@ -313,9 +320,9 @@ int main(int argc, char *argv[]) {
     printf("MQTT Tic-Tac-Toe Server\n");
 
     if (game.gameMode == 1) {
-        printf("Mode: 1-player Human X vs Bash Bot O\n");
+        printf("Mode: 1-player Human vs Bot [O]\n");
     } else {
-        printf("Mode: 2-player Human X vs Human O\n");
+        printf("Mode: 2-player Human vs Human\n");
     }
 
     publishStartMessage(&game);
